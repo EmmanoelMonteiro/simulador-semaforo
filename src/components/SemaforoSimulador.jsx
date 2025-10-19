@@ -1,111 +1,73 @@
 import { useState } from 'react';
+// IMPORTANTE: Importar o arquivo CSS
+import './estiloSemaforo.css'; 
+//###################################
+import SemaforoLuz from './SemaforoLuz.jsx';
 
-
-// 1. Componente da Luz Individual
-// Ele recebe a cor e se deve estar "aceso" como props.
-const SemaforoLuz = ({ cor, aceso }) => {
-
-    const estiloLuz = {
-        width: '100px',
-        height: '100px',
-        borderRadius: '50%',
-        margin: '10px 0',
-        // Se a luz estiver acesa (aceso é true), usa a cor. Senão, usa cinza escuro.
-        backgroundColor: aceso ? cor : '#333',
-        boxShadow: aceso ? `0 0 20px ${cor}, 0 0 30px ${cor}` : 'none', // Efeito de brilho
-        transition: 'background-color 0.3s, box-shadow 0.3s',
-    };
-
-    return <div style={estiloLuz}></div>;
-
-};
-
-// 2. Componente Principal do Simulador
 const SemaforoSimulador = () => {
-  // *** AQUI ESTÁ O USO DO ESTADO ***
-  // Declaração de estado: 'corAtual' armazena o valor, 'setCorAtual' é a função para mudá-lo.
-  // O valor inicial é 'vermelho'.
+  // Estado para controlar a cor atual
   const [corAtual, setCorAtual] = useState('vermelho');
 
   // Funções de Ação (Handlers dos Botões)
-  const irParaVermelho = () => {
-    // A função de estado RE-RENDERIZA o componente.
-    setCorAtual('vermelho');
-    console.log('Sinal em Vermelho');
-  };
+  const irParaVermelho = () => setCorAtual('vermelho');
+  const irParaAmarelo = () => setCorAtual('amarelo');
+  const irParaVerde = () => setCorAtual('verde');
 
-  const irParaAmarelo = () => {
-    setCorAtual('amarelo');
-    console.log('Sinal em Amarelo');
-  };
-
-  const irParaVerde = () => {
-    setCorAtual('verde');
-    console.log('Sinal em Verde');
-  };
-
-  // Funções para a lógica de um único botão de "Avançar" (BÔNUS DIDÁTICO)
+  // Função BÔNUS para Avançar
   const avancarSinal = () => {
     switch (corAtual) {
-      case 'vermelho':
-        setCorAtual('verde');
-        break;
-      case 'verde':
-        setCorAtual('amarelo');
-        break;
-      case 'amarelo':
-        setCorAtual('vermelho');
-        break;
-      default:
-        setCorAtual('vermelho');
+      case 'vermelho': setCorAtual('verde'); break;
+      case 'verde': setCorAtual('amarelo'); break;
+      case 'amarelo': setCorAtual('vermelho'); break;
+      default: setCorAtual('vermelho');
     }
-  };
-
-  // Estilo do corpo do semáforo
-  const estiloSemaforo = {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
-    backgroundColor: '#111',
-    padding: '20px',
-    borderRadius: '10px',
-    width: 'fit-content',
-    margin: '20px auto',
   };
 
   return (
     <div>
-      <h1 style={{ textAlign: 'center' }}>Simulador de Semáforo (Controle de Estado com useState)</h1>
+      <h1>Simulador de Semáforo <br/> (Controle de Estado com useState)</h1>
 
-      <div style={estiloSemaforo}>
-        {/* Passando o estado para o componente 'SemaforoLuz' via prop 'aceso' */}
-        <SemaforoLuz cor="red" aceso={corAtual === 'vermelho'} />
-        <SemaforoLuz cor="yellow" aceso={corAtual === 'amarelo'} />
-        <SemaforoLuz cor="lime" aceso={corAtual === 'verde'} />
+      {/* Aplicando a classe CSS externa ao container do semáforo */}
+      <div className="semaforo-container">
+        {/* Passando a 'corBase' como string (red, yellow, green) e o estado 'aceso' */}
+        <SemaforoLuz corBase="red" aceso={corAtual === 'vermelho'} />
+        <SemaforoLuz corBase="yellow" aceso={corAtual === 'amarelo'} />
+        <SemaforoLuz corBase="green" aceso={corAtual === 'verde'} />
       </div>
 
-      <div style={{ textAlign: 'center', marginTop: '20px' }}>
+      <div>
         <h2>Cor Atual: {corAtual.toUpperCase()}</h2>
 
-        {/* Botões que acionam a mudança de estado */}
-        <button onClick={irParaVermelho} style={{ margin: '5px', padding: '10px', backgroundColor: 'red', color: 'white', border: 'none' }}>
+        {/* Botões usando as classes CSS para estilo */}
+        <button 
+            onClick={irParaVermelho} 
+            className="botao-controle botao-red"
+        >
           VERMELHO
         </button>
-        <button onClick={irParaAmarelo} style={{ margin: '5px', padding: '10px', backgroundColor: 'yellow', border: 'none' }}>
+        <button 
+            onClick={irParaAmarelo} 
+            className="botao-controle botao-yellow"
+        >
           AMARELO
         </button>
-        <button onClick={irParaVerde} style={{ margin: '5px', padding: '10px', backgroundColor: 'green', color: 'white', border: 'none' }}>
+        <button 
+            onClick={irParaVerde} 
+            className="botao-controle botao-green"
+        >
           VERDE
         </button>
 
-
-        {/* Bônus didático: Demonstrar a lógica de transição no código */}
-        <button onClick={avancarSinal} style={{ margin: '5px', padding: '10px', backgroundColor: 'blue', color: 'white', border: 'none' }}>
+        <button 
+            onClick={avancarSinal} 
+            className="botao-controle botao-avancar"
+        >
           Avançar Sinal
         </button>
       </div>
     </div>
   );
 };
+
 
 export default SemaforoSimulador;
